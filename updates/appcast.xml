@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Lyra Updates</title>
+    <link>https://lyramacnotch.pages.dev/updates/appcast.xml</link>
+    <description>Updates for Lyra, the Mac notch app.</description>
+    <language>en</language>
+    <item>
+      <title>Lyra 0.1 (Build 5)</title>
+      <description><![CDATA[
+        <h2>What is new in this build</h2>
+        <ul>
+          <li>The Lyra agent is complete in beta: local model, chat, Mac actions, and link following.</li>
+          <li>Chat history now saves — reopen past conversations from History, or start a new one.</li>
+          <li>Set your own Lyra Lock PIN in Settings, Lyra Lock, instead of the beta default.</li>
+          <li>Synced music lyrics in the focused music view.</li>
+        </ul>
+      ]]></description>
+      <pubDate>Sat, 12 Dec 2026 19:52:00 -0800</pubDate>
+      <sparkle:version>5</sparkle:version>
+      <sparkle:shortVersionString>0.1(BETA)</sparkle:shortVersionString>
+      <enclosure url="https://pub-3852a6cd3fc345368fc05e90cbd286fd.r2.dev/Lyra-0.1-5.zip" sparkle:edSignature="6v+X+GjZQcSAKifRHy4uyONtoZCLqGRyTX/tgDuGuNAKiIjkrFzQiLV7pWOW6LiGmdfcikrTJ4zunYsoQx23Bw==" length="30995539" type="application/octet-stream" />
+    </item>
+    <item>
+      <title>Lyra 0.1 (Build 2)</title>
+      <description><![CDATA[
+        <h2>What is new in this build</h2>
+        <ul>
+          <li>Tester reports: send feedback and crash reports to Moe from Settings, About (opt-in, nothing is ever sent without you tapping Send).</li>
+          <li>Automatic updates: Lyra checks for new builds and installs them when you say yes.</li>
+          <li>Notch HUDs for music, timer, battery, next event, downloads, volume, and brightness, plus the XDR +30% brightness boost.</li>
+          <li>Low-battery alert: taller popup, nothing cut off; tapping it turns on Low Power Mode.</li>
+          <li>The closed pill no longer shows the app you are using.</li>
+        </ul>
+      ]]></description>
+      <pubDate>Fri, 05 Dec 2026 12:00:00 -0800</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.1(BETA)</sparkle:shortVersionString>
+      <enclosure url="https://lyramacnotch.pages.dev/updates/Lyra-0.1-2.zip" sparkle:edSignature="J8uzgQ6/mOw6XPMpUQ8t9l2nHu3lC4fvFWbtB3dqWKW0Ri77uYFivoObcEvn+XYjlQc4sHcnIhW+846WvqWpDw==" length="30622828" type="application/octet-stream" />
+    </item>
+  </channel>
+</rss>

@@ -201,6 +201,13 @@
       .mac.has-photo .mac-lid{position:absolute;z-index:2;opacity:0;pointer-events:none;will-change:opacity}
       .notch-demo{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(740px,94%);height:202px;border-radius:0 0 30px 30px;overflow:hidden;z-index:6;opacity:0;pointer-events:none;background:#000}
       .notch-demo video{display:block;width:100%;height:100%;object-fit:cover}
+      .demo-sound{position:absolute;right:14px;bottom:14px;z-index:7;display:inline-flex;align-items:center;gap:7px;
+        font-family:var(--font);font-size:13px;font-weight:700;color:#fff;cursor:pointer;
+        background:rgba(10,10,14,.72);border:1px solid rgba(255,255,255,.28);border-radius:999px;
+        padding:8px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+        opacity:0;pointer-events:none;transition:opacity .3s ease,background .2s ease}
+      .demo-sound:hover{background:rgba(10,10,14,.9)}
+      .demo-sound svg{flex:none}
       .zoom-cap{position:absolute;left:0;right:0;bottom:6.5vh;z-index:3;text-align:center;padding:0 24px;pointer-events:none;opacity:0;will-change:opacity,transform}
       .zoom-cap p{margin:0 auto;max-width:640px;font-size:clamp(17px,2.6vw,22px);line-height:1.45;font-weight:600;color:#e8e8ed;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.65)}
 
@@ -635,12 +642,19 @@
                     <i style="background:linear-gradient(160deg,#ba68c8,#7b1fa2)"></i>
                     <i style="background:linear-gradient(160deg,#e57373,#c62828)"></i>
                   </div>
-                  <div class="notch-demo" id="notchDemo" aria-hidden="true">
-                    <!-- MEDIA SLOT 2 — notch demo recording.
-                         Set src on the video (MP4/WebM, muted loop). It fades in over
-                         the expanded notch at full zoom and plays only while zoomed.
-                         Until then, the expanded-notch grid is the placeholder. -->
-                    <video id="notchDemoVideo" muted loop playsinline preload="none"></video>
+                  <div class="notch-demo" id="notchDemo">
+                    <!-- MEDIA SLOT 2 — Muazzam's own notch demo recording, full
+                         quality with audio, hosted on Cloudflare R2. Fades in over
+                         the expanded notch at full zoom; autoplays muted while
+                         zoomed (browser rule), tap-for-sound unmutes so the synced
+                         lyrics can be heard. -->
+                    <video id="notchDemoVideo" muted loop playsinline preload="metadata"
+                      aria-label="Screen recording of Lyra opening in the notch with synced music lyrics"
+                      src="https://pub-3852a6cd3fc345368fc05e90cbd286fd.r2.dev/notch-demo.mp4"></video>
+                    <button class="demo-sound" id="demoSoundBtn" type="button" aria-label="Turn sound on">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="#fff" stroke="none"/><path class="snd-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8" style="display:none"/><path class="snd-x" d="m16 9.5 5 5m0-5-5 5"/></svg>
+                      <span id="demoSoundLabel">Tap for sound</span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1426,6 +1440,25 @@
             mac.classList.add("has-photo");
           }
           var hasVideo = !!(video && video.getAttribute("src"));
+          var soundBtn = document.getElementById("demoSoundBtn");
+          function syncSoundBtn() {
+            if (!soundBtn || !video) return;
+            var on = !video.muted;
+            document.getElementById("demoSoundLabel").textContent = on ? "Sound on" : "Tap for sound";
+            soundBtn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+            var waves = soundBtn.querySelector(".snd-waves");
+            var x = soundBtn.querySelector(".snd-x");
+            if (waves) waves.style.display = on ? "" : "none";
+            if (x) x.style.display = on ? "none" : "";
+          }
+          if (soundBtn && video) {
+            soundBtn.addEventListener("click", function () {
+              video.muted = !video.muted;
+              if (!video.muted && video.paused) video.play().catch(function () {});
+              syncSoundBtn();
+            });
+            syncSoundBtn();
+          }
 
           /* Zoom target = notch center inside .mac.
              Photo: notch sits at x 45.4% / y 23.9% of the cropped photo.
@@ -1493,12 +1526,21 @@
             if (!notchOpen && p > 0.24) { notchOpen = true; heroNotch.classList.add("open"); }
             else if (notchOpen && p < 0.20) { notchOpen = false; heroNotch.classList.remove("open"); }
             heroNotch.tabIndex = (!hasPhoto && p > 0.16 && p < 0.9) ? 0 : -1;
-            /* demo video fades in at full zoom, plays only while zoomed */
+            /* demo video fades in at full zoom, plays only while zoomed;
+               autoplay is muted (browser rule) until tap-for-sound unmutes */
             if (hasVideo) {
               var dv = smooth(0.80, 0.90, p);
               demo.style.opacity = dv.toFixed(3);
+              if (soundBtn) {
+                soundBtn.style.opacity = dv.toFixed(3);
+                soundBtn.style.pointerEvents = dv > 0.5 ? "auto" : "none";
+                soundBtn.tabIndex = dv > 0.5 ? 0 : -1;
+              }
               if (dv > 0.5 && video.paused && homeVisible()) {
-                var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+                var pr = video.play();
+                if (pr && pr.catch) pr.catch(function () {
+                  if (!video.muted) { video.muted = true; syncSoundBtn(); video.play().catch(function () {}); }
+                });
               } else if (dv <= 0.5 && !video.paused) { video.pause(); }
             }
             tiltAmt = reveal * (1 - zoom);
