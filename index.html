@@ -1441,6 +1441,15 @@
           }
           var hasVideo = !!(video && video.getAttribute("src"));
           var soundBtn = document.getElementById("demoSoundBtn");
+          /* Muazzam's sound choice, remembered across scroll-aways for the
+             page session. The video itself is force-muted and paused the
+             moment the demo leaves view or drops below the zoom threshold,
+             so audio never bleeds into the rest of the page; scrolling
+             back restores this choice. */
+          var soundWanted = false;
+          var seqRect = seq.getBoundingClientRect();
+          var demoInView = seqRect.bottom > 0 && seqRect.top < window.innerHeight;
+          var demoZoomed = false;
           function syncSoundBtn() {
             if (!soundBtn || !video) return;
             var on = !video.muted;
@@ -1451,13 +1460,48 @@
             if (waves) waves.style.display = on ? "" : "none";
             if (x) x.style.display = on ? "none" : "";
           }
+          function quietDemo() {
+            if (!video || (video.paused && video.muted)) return;
+            video.pause();
+            video.muted = true;
+            syncSoundBtn();
+          }
+          function resumeDemo() {
+            if (!hasVideo || reduced || !demoInView || !demoZoomed ||
+                !homeVisible() || document.hidden || !video.paused) return;
+            video.muted = !soundWanted;
+            syncSoundBtn();
+            var pr = video.play();
+            if (pr && pr.catch) pr.catch(function () {
+              /* autoplay-with-sound refused: fall back to muted playback.
+                 soundWanted stays as chosen, and the button (synced to the
+                 real muted state) can still turn sound on with a tap. */
+              if (!video.muted) { video.muted = true; syncSoundBtn(); }
+              video.play().catch(function () {});
+            });
+          }
           if (soundBtn && video) {
             soundBtn.addEventListener("click", function () {
-              video.muted = !video.muted;
-              if (!video.muted && video.paused) video.play().catch(function () {});
+              soundWanted = video.muted;
+              video.muted = !soundWanted;
+              if (soundWanted && video.paused) video.play().catch(function () {});
               syncSoundBtn();
             });
             syncSoundBtn();
+          }
+          /* Zoom progress saturates at 1 once scrolled past the section, so
+             progress alone can't tell "past it" from "zoomed in" — watch
+             the section itself and go quiet the moment it leaves view. */
+          if (hasVideo && "IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+              demoInView = entries[0].isIntersecting;
+              if (demoInView) resumeDemo(); else quietDemo();
+            }, { threshold: 0 }).observe(seq);
+          }
+          if (hasVideo) {
+            document.addEventListener("visibilitychange", function () {
+              if (document.hidden) quietDemo(); else resumeDemo();
+            });
           }
 
           /* Zoom target = notch center inside .mac.
@@ -1526,8 +1570,12 @@
             if (!notchOpen && p > 0.24) { notchOpen = true; heroNotch.classList.add("open"); }
             else if (notchOpen && p < 0.20) { notchOpen = false; heroNotch.classList.remove("open"); }
             heroNotch.tabIndex = (!hasPhoto && p > 0.16 && p < 0.9) ? 0 : -1;
-            /* demo video fades in at full zoom, plays only while zoomed;
-               autoplay is muted (browser rule) until tap-for-sound unmutes */
+            /* demo video fades in at full zoom and plays only while zoomed
+               AND on screen; dropping below the threshold (or scrolling
+               past, via the observer above) mutes and pauses it at once,
+               and coming back resumes with Muazzam's remembered sound
+               choice. First autoplay is muted (browser rule) until
+               tap-for-sound. */
             if (hasVideo) {
               var dv = smooth(0.80, 0.90, p);
               demo.style.opacity = dv.toFixed(3);
@@ -1536,12 +1584,8 @@
                 soundBtn.style.pointerEvents = dv > 0.5 ? "auto" : "none";
                 soundBtn.tabIndex = dv > 0.5 ? 0 : -1;
               }
-              if (dv > 0.5 && video.paused && homeVisible()) {
-                var pr = video.play();
-                if (pr && pr.catch) pr.catch(function () {
-                  if (!video.muted) { video.muted = true; syncSoundBtn(); video.play().catch(function () {}); }
-                });
-              } else if (dv <= 0.5 && !video.paused) { video.pause(); }
+              demoZoomed = dv > 0.5;
+              if (demoZoomed) resumeDemo(); else quietDemo();
             }
             tiltAmt = reveal * (1 - zoom);
           }
