@@ -488,7 +488,14 @@
         .story-visual{aspect-ratio:4/2.9}
         .notch .expanded-grid{grid-template-columns:1fr 1fr;padding-top:42px}
         .notch.open{height:248px}
-        .notch-demo{height:248px}
+        /* Muazzam's recording is 2784x792 (3.5:1) — at phone widths the
+           248px-tall demo box center-cropped it to the middle third.
+           Give the demo, and the mockup notch under it, a strip at the
+           recording's own aspect so the full width shows with no crop.
+           80% of the screen lands at ~94vw after the dive zoom. */
+        #heroNotch.open{width:min(740px,80%);height:auto;aspect-ratio:2784/792;border-radius:0 0 20px 20px}
+        #heroNotch .expanded-grid{display:none}
+        .notch-demo{width:min(740px,80%);height:auto;aspect-ratio:2784/792;border-radius:0 0 20px 20px}
         .zoom-seq{height:300vh;height:300svh}
         .nw.wide{grid-column:span 2}
         .fake-window{display:none}
