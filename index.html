@@ -87,7 +87,7 @@
       .wake-card:hover::before,.privacy-card:hover::before,.test-card:hover::before,.asad-card:hover::before{opacity:1}
 
       /* ---------- hero ---------- */
-      .hero{position:relative;padding:168px 0 0;text-align:center;overflow:hidden}
+      .hero{position:relative;padding:168px 0 0;text-align:center;overflow:hidden;display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
       .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:820px;pointer-events:none;
         background:
           radial-gradient(560px 380px at 22% 8%,rgba(109,74,255,.34),transparent 65%),
@@ -99,7 +99,7 @@
         background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
         background-size:72px 72px;
         -webkit-mask-image:radial-gradient(ellipse 75% 55% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 75% 55% at 50% 0%,#000 30%,transparent 75%)}
-      .hero .wrap{position:relative;z-index:2}
+      .hero .wrap{position:relative;z-index:2;flex:1;width:100%;display:flex;flex-direction:column;align-items:center}
       #heroGlow{position:absolute;width:560px;height:560px;border-radius:50%;pointer-events:none;left:50%;top:40px;transform:translate(-50%,0);background:radial-gradient(circle,rgba(139,124,246,.16),rgba(77,163,255,.08) 45%,transparent 68%);filter:blur(10px);transition:left .35s ease-out,top .35s ease-out;z-index:1}
       .stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
       .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#e8ddc0;opacity:.25;animation:twinkle 3.4s ease-in-out infinite}
@@ -116,18 +116,19 @@
       .typed-caret{display:inline-block;width:2px;height:1em;background:var(--gold);vertical-align:-.12em;margin-left:2px;animation:blink .9s steps(1) infinite}
       @keyframes blink{50%{opacity:0}}
       .hero .cta-row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:36px;animation:heroIn 1.1s .36s var(--ease) both}
-      .hero-hint{font-size:13px;color:var(--muted2);margin:40px 0 16px;letter-spacing:.02em}
+      .scroll-cue{margin-top:auto;padding:48px 0 36px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted2);font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;animation:heroIn 1.1s .5s var(--ease) both}
+      .scroll-cue .cue-line{width:1px;height:44px;background:linear-gradient(180deg,transparent,var(--violet));position:relative;overflow:hidden}
+      .scroll-cue .cue-line::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:#fff;animation:cueDrop 2.2s var(--ease) infinite}
+      @keyframes cueDrop{0%{top:-40%}60%,100%{top:110%}}
 
-      /* Mac screen */
-      .screen-stage{max-width:920px;margin:0 auto;padding:0 16px;perspective:1400px;position:relative;z-index:2}
-      .screen{position:relative;border-radius:28px 28px 0 0;overflow:hidden;aspect-ratio:16/9.4;transform-style:preserve-3d;will-change:transform;transition:transform .5s var(--ease);
+      /* Mac screen (inside the floating MacBook lid) */
+      .screen{position:relative;border-radius:17px;overflow:hidden;aspect-ratio:16/9.4;
         background:
           radial-gradient(120% 90% at 15% 0%,#7d5ba6 0%,transparent 55%),
           radial-gradient(110% 100% at 90% 20%,#2b6cb0 0%,transparent 55%),
           radial-gradient(120% 120% at 50% 115%,#b3541e 0%,transparent 52%),
           linear-gradient(160deg,#1a2340,#0d1020 70%);
-        box-shadow:0 40px 110px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.10),0 -18px 70px rgba(109,74,255,.22)}
-      .screen::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(180deg,transparent,rgba(5,5,7,.55));pointer-events:none}
+        box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
       .screen .menubar{position:absolute;top:0;left:0;right:0;height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:12px;color:rgba(255,255,255,.92);background:rgba(20,20,30,.28);backdrop-filter:blur(8px)}
       .screen .menubar .mb-left,.screen .menubar .mb-right{display:flex;gap:14px;align-items:center}
       .fake-window{position:absolute;left:7%;bottom:11%;width:46%;background:rgba(250,250,252,.97);border-radius:14px;box-shadow:0 22px 56px rgba(0,0,0,.42);padding:14px 16px;color:#1d1d1f;text-align:left;animation:floaty 7s ease-in-out infinite}
@@ -165,6 +166,33 @@
       .nw .bar i{display:block;height:100%;width:72%;background:var(--green);border-radius:3px}
       .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
       .chips span{font-size:11px;background:rgba(255,255,255,.11);padding:3px 8px;border-radius:999px;color:#e8e8ed}
+
+      /* ---------- scroll zoom: floating Mac → notch ---------- */
+      .zoom-seq{position:relative;height:340vh;height:340svh}
+      .zoom-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+      .zoom-sticky::before{content:"";position:absolute;inset:-20% -10% auto;height:820px;pointer-events:none;
+        background:
+          radial-gradient(560px 380px at 22% 8%,rgba(109,74,255,.30),transparent 65%),
+          radial-gradient(620px 420px at 80% 4%,rgba(41,110,255,.24),transparent 65%),
+          radial-gradient(480px 320px at 55% 30%,rgba(217,169,74,.08),transparent 65%);
+        filter:blur(6px)}
+      .zoom-sticky::after{content:"";position:absolute;inset:0;pointer-events:none;
+        background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+        background-size:72px 72px;
+        -webkit-mask-image:radial-gradient(ellipse 75% 55% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 75% 55% at 50% 0%,#000 30%,transparent 75%)}
+      .mac{position:relative;z-index:2;width:min(920px,92vw,105vh);width:min(920px,92vw,105svh);will-change:transform,opacity}
+      .mac-float{animation:macFloat 7s ease-in-out infinite}
+      @keyframes macFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+      .mac-tilt{transition:transform .5s var(--ease);will-change:transform}
+      .mac-lid{background:#0a0a0e;border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:10px;box-shadow:0 50px 120px rgba(0,0,0,.7),0 0 90px rgba(109,74,255,.20)}
+      .mac-base{position:relative;width:104%;margin-left:-2%;height:15px;border-radius:2px 2px 16px 16px;background:linear-gradient(180deg,#3a3a42,#17171c 55%,#0c0c10);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+      .mac-base::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:150px;height:6px;border-radius:0 0 10px 10px;background:rgba(0,0,0,.55)}
+      .mac-shadow{position:absolute;left:8%;right:8%;bottom:-48px;height:44px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.62),transparent 68%);filter:blur(10px);pointer-events:none}
+      .mac-photo{display:block;width:100%;height:auto;border-radius:18px}
+      .notch-demo{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(740px,94%);height:202px;border-radius:0 0 30px 30px;overflow:hidden;z-index:6;opacity:0;pointer-events:none;background:#000}
+      .notch-demo video{display:block;width:100%;height:100%;object-fit:cover}
+      .zoom-cap{position:absolute;left:0;right:0;bottom:6.5vh;z-index:3;text-align:center;padding:0 24px;pointer-events:none;opacity:0;will-change:opacity,transform}
+      .zoom-cap p{margin:0 auto;max-width:640px;font-size:clamp(17px,2.6vw,22px);line-height:1.45;font-weight:600;color:#e8e8ed;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.65)}
 
       /* marquee */
       .marquee{overflow:hidden;padding:34px 0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
@@ -437,6 +465,8 @@
         .story-visual{aspect-ratio:4/2.9}
         .notch .expanded-grid{grid-template-columns:1fr 1fr;padding-top:42px}
         .notch.open{height:248px}
+        .notch-demo{height:248px}
+        .zoom-seq{height:300vh;height:300svh}
         .nw.wide{grid-column:span 2}
         .fake-window{display:none}
         .demo-app{width:60%}.demo-lyra{width:36%}.demo-stage{height:390px}
@@ -464,6 +494,12 @@
         .reveal{opacity:1;transform:none;filter:none}
         .marquee-track{animation:none}
         #cursorDot{display:none}
+        .zoom-seq{height:auto}
+        .zoom-sticky{position:static;height:auto;padding:90px 0 70px;display:block}
+        .mac{margin:0 auto}
+        .mac-float{animation:none}
+        .zoom-cap{position:static;opacity:1;margin-top:30px}
+        .scroll-cue .cue-line::after{animation:none}
       }
     </style>
   </head>
@@ -501,78 +537,107 @@
           <a class="btn" href="#signup">Join the beta</a>
           <a class="btn ghost" href="#how">See how it works</a>
         </div>
-        <p class="hero-hint">Hover the notch — that's really how it opens.</p>
-      </div>
-      <div class="screen-stage reveal in" data-delay="1">
-        <div class="screen" id="heroScreen">
-          <div class="menubar">
-            <div class="mb-left"><span style="font-weight:700"></span><span>Finder</span><span>File</span><span>Edit</span></div>
-            <div class="mb-right"><span>Wed Oct 28</span><span>8:50 PM</span></div>
-          </div>
-          <div class="notch" id="heroNotch" role="button" tabindex="0" aria-label="Lyra notch preview — activate to expand">
-            <div class="collapsed-row">
-              <span class="wx">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19h10.5z"/></svg>
-                66°
-              </span>
-              <span>72%
-                <svg width="22" height="12" viewBox="0 0 26 12" aria-hidden="true" style="vertical-align:-1px"><rect x="0.7" y="0.7" width="20" height="10.6" rx="3" fill="none" stroke="#a1a1a6" stroke-width="1.2"/><rect x="2.5" y="2.5" width="13" height="7" rx="1.6" fill="#30d158"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4z" fill="#a1a1a6"/></svg>
-              </span>
-            </div>
-            <div class="expanded-grid">
-              <div class="nw wide">
-                <div class="nw-label">Now Playing</div>
-                <div class="nw-big">Macarena (River Re-Mix)</div>
-                <div class="nw-small">Los Del Rio</div>
-                <div class="controls">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>
-                  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                </div>
-              </div>
-              <div class="nw">
-                <div class="nw-label">Clipboard</div>
-                <div class="chips"><span>lyra-website</span><span>WeatherManager.swift</span><span>+ 13 more</span></div>
-              </div>
-              <div class="nw">
-                <div class="nw-label">Battery</div>
-                <div class="nw-big">72%</div>
-                <div class="bar"><i></i></div>
-              </div>
-              <div class="nw wide">
-                <div class="nw-label">File Shelf</div>
-                <div class="chips"><span>plaque.3mf</span><span>Ch 2 slides.pptx</span><span>screenshot.png</span></div>
-              </div>
-              <div class="nw">
-                <div class="nw-label">Calendar</div>
-                <div class="nw-big">Wed 28</div>
-                <div class="nw-small">Oct 26 — Nov 1</div>
-              </div>
-              <div class="nw">
-                <div class="nw-label">Lyra</div>
-                <div class="nw-big" style="color:var(--gold)">Give me a task…</div>
-                <div class="nw-small">Agent complete · in beta</div>
-              </div>
-            </div>
-          </div>
-          <div class="fake-window" aria-hidden="true">
-            <div class="fw-dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
-            <h4>Untitled — Notes</h4>
-            <div class="fw-line mid"></div>
-            <div class="fw-line"></div>
-            <div class="fw-line short"></div>
-          </div>
-          <div class="fake-dock" aria-hidden="true">
-            <i style="background:linear-gradient(160deg,#4fc3f7,#1976d2)"></i>
-            <i style="background:linear-gradient(160deg,#ffd54f,#fb8c00)"></i>
-            <i style="background:linear-gradient(160deg,#81c784,#388e3c)"></i>
-            <i style="background:linear-gradient(160deg,#ba68c8,#7b1fa2)"></i>
-            <i style="background:linear-gradient(160deg,#e57373,#c62828)"></i>
-          </div>
-        </div>
+        <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><span class="cue-line"></span></div>
       </div>
     </header>
+
+    <!-- ================= SCROLL ZOOM: floating Mac → notch ================= -->
+    <section class="zoom-seq" id="zoomSeq" aria-label="Lyra in the notch">
+      <div class="zoom-sticky" id="zoomSticky">
+        <div class="mac" id="zoomMac">
+          <div class="mac-float">
+            <div class="mac-tilt" id="macTilt">
+              <!-- MEDIA SLOT 1 — Muazzam's MacBook photo.
+                   To use it: set src on the img below. The mockup + base hide
+                   automatically; then tune ZOOM_CFG in the script so the zoom
+                   targets the notch in the photo. -->
+              <img class="mac-photo" id="macPhoto" alt="MacBook with Lyra in the notch" hidden />
+              <div class="mac-lid" id="macMockup">
+                <div class="screen" id="heroScreen">
+                  <div class="menubar">
+                    <div class="mb-left"><span style="font-weight:700"></span><span>Finder</span><span>File</span><span>Edit</span></div>
+                    <div class="mb-right"><span>Wed Oct 28</span><span>8:50 PM</span></div>
+                  </div>
+                  <div class="notch" id="heroNotch" role="button" tabindex="0" aria-label="Lyra notch preview — activate to expand">
+                    <div class="collapsed-row">
+                      <span class="wx">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19h10.5z"/></svg>
+                        66°
+                      </span>
+                      <span>72%
+                        <svg width="22" height="12" viewBox="0 0 26 12" aria-hidden="true" style="vertical-align:-1px"><rect x="0.7" y="0.7" width="20" height="10.6" rx="3" fill="none" stroke="#a1a1a6" stroke-width="1.2"/><rect x="2.5" y="2.5" width="13" height="7" rx="1.6" fill="#30d158"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4z" fill="#a1a1a6"/></svg>
+                      </span>
+                    </div>
+                    <div class="expanded-grid">
+                      <div class="nw wide">
+                        <div class="nw-label">Now Playing</div>
+                        <div class="nw-big">Macarena (River Re-Mix)</div>
+                        <div class="nw-small">Los Del Rio</div>
+                        <div class="controls">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>
+                          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                        </div>
+                      </div>
+                      <div class="nw">
+                        <div class="nw-label">Clipboard</div>
+                        <div class="chips"><span>lyra-website</span><span>WeatherManager.swift</span><span>+ 13 more</span></div>
+                      </div>
+                      <div class="nw">
+                        <div class="nw-label">Battery</div>
+                        <div class="nw-big">72%</div>
+                        <div class="bar"><i></i></div>
+                      </div>
+                      <div class="nw wide">
+                        <div class="nw-label">File Shelf</div>
+                        <div class="chips"><span>plaque.3mf</span><span>Ch 2 slides.pptx</span><span>screenshot.png</span></div>
+                      </div>
+                      <div class="nw">
+                        <div class="nw-label">Calendar</div>
+                        <div class="nw-big">Wed 28</div>
+                        <div class="nw-small">Oct 26 — Nov 1</div>
+                      </div>
+                      <div class="nw">
+                        <div class="nw-label">Lyra</div>
+                        <div class="nw-big" style="color:var(--gold)">Give me a task…</div>
+                        <div class="nw-small">Agent complete · in beta</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fake-window" aria-hidden="true">
+                    <div class="fw-dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+                    <h4>Untitled — Notes</h4>
+                    <div class="fw-line mid"></div>
+                    <div class="fw-line"></div>
+                    <div class="fw-line short"></div>
+                  </div>
+                  <div class="fake-dock" aria-hidden="true">
+                    <i style="background:linear-gradient(160deg,#4fc3f7,#1976d2)"></i>
+                    <i style="background:linear-gradient(160deg,#ffd54f,#fb8c00)"></i>
+                    <i style="background:linear-gradient(160deg,#81c784,#388e3c)"></i>
+                    <i style="background:linear-gradient(160deg,#ba68c8,#7b1fa2)"></i>
+                    <i style="background:linear-gradient(160deg,#e57373,#c62828)"></i>
+                  </div>
+                  <div class="notch-demo" id="notchDemo" aria-hidden="true">
+                    <!-- MEDIA SLOT 2 — notch demo recording.
+                         Set src on the video (MP4/WebM, muted loop). It fades in over
+                         the expanded notch at full zoom and plays only while zoomed.
+                         Until then, the expanded-notch grid is the placeholder. -->
+                    <video id="notchDemoVideo" muted loop playsinline preload="none"></video>
+                  </div>
+                </div>
+              </div>
+              <div class="mac-base" id="macBase" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="mac-shadow" id="macShadow" aria-hidden="true"></div>
+        </div>
+        <div class="zoom-cap" id="zoomCap1"><p>Hover the notch — that's really how it opens.</p></div>
+        <div class="zoom-cap" id="zoomCap2"><p>Music, weather, files, calendar — and Lyra, right in the notch.</p></div>
+      </div>
+    </section>
+
 
 
     <div class="marquee" aria-hidden="true"><div class="marquee-track"><span><b>Hover</b> to open</span><span><b>Now Playing</b> + lyrics</span><span><b>Weather</b> at a glance</span><span><b>Clipboard</b> history</span><span><b>File Shelf</b> drag in, drag out</span><span><b>Calendar</b> strip</span><span><b>Lyra Lock</b></span><span><b>Saved</b> chat history</span><span><b>Local AI</b> model</span><span><b>Beta</b> by email in 48 hours</span><span><b>Hover</b> to open</span><span><b>Now Playing</b> + lyrics</span><span><b>Weather</b> at a glance</span><span><b>Clipboard</b> history</span><span><b>File Shelf</b> drag in, drag out</span><span><b>Calendar</b> strip</span><span><b>Lyra Lock</b></span><span><b>Saved</b> chat history</span><span><b>Local AI</b> model</span><span><b>Beta</b> by email in 48 hours</span></div></div>
@@ -1139,15 +1204,18 @@
         function openHero() { heroNotch.classList.add("open"); }
         function closeHero() { heroNotch.classList.remove("open"); }
         heroNotch.addEventListener("mouseenter", function () { hoverOpen = true; openHero(); });
-        heroNotch.addEventListener("mouseleave", function () { hoverOpen = false; closeHero(); });
+        /* During the scroll-zoom sequence (progress > .2) scrolling owns the
+           notch, so hover/click must not fight it. */
+        function seqOwnsNotch() { return (window.__lyraZoomP || 0) > 0.2; }
+        heroNotch.addEventListener("mouseleave", function () { hoverOpen = false; if (!seqOwnsNotch()) closeHero(); });
         heroNotch.addEventListener("focus", openHero);
-        heroNotch.addEventListener("blur", closeHero);
+        heroNotch.addEventListener("blur", function () { if (!seqOwnsNotch()) closeHero(); });
         heroNotch.addEventListener("click", function () {
           // On desktop the hover already controls it; click is the touch path.
-          if (!hoverOpen) heroNotch.classList.toggle("open");
+          if (!hoverOpen && !seqOwnsNotch()) heroNotch.classList.toggle("open");
         });
         heroNotch.addEventListener("keydown", function (ev) {
-          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); heroNotch.classList.toggle("open"); }
+          if ((ev.key === "Enter" || ev.key === " ") && !seqOwnsNotch()) { ev.preventDefault(); heroNotch.classList.toggle("open"); }
         });
 
         /* ---------- helpers ---------- */
@@ -1258,7 +1326,7 @@
         window.addEventListener("resize", function () { renderMorph(morphT); });
         renderMorph(0);
 
-        /* ---------- hero: typing line, glow follows mouse, screen tilt ---------- */
+        /* ---------- hero: typing line, glow follows mouse ---------- */
         var typedEl = document.getElementById("typedText");
         var phrases = [
           "\"Make a practice quiz from my slides.\"",
@@ -1289,20 +1357,124 @@
         }
         var hero = document.querySelector(".hero");
         var glow = document.getElementById("heroGlow");
-        var heroScreen = document.getElementById("heroScreen");
         if (!reduced && window.matchMedia("(pointer: fine)").matches) {
           hero.addEventListener("mousemove", function (ev) {
             var r = hero.getBoundingClientRect();
             glow.style.left = (ev.clientX - r.left) + "px";
             glow.style.top = (ev.clientY - r.top - 280) + "px";
             glow.style.transform = "none";
-            var sr = heroScreen.getBoundingClientRect();
-            var dx = (ev.clientX - (sr.left + sr.width / 2)) / sr.width;
-            var dy = (ev.clientY - (sr.top + sr.height / 2)) / sr.height;
-            heroScreen.style.transform = "rotateY(" + (dx * 3.2) + "deg) rotateX(" + (-dy * 3.2) + "deg)";
           });
-          hero.addEventListener("mouseleave", function () { heroScreen.style.transform = "none"; });
         }
+
+        /* ---------- scroll zoom: floating Mac → notch ---------- */
+        (function () {
+          var seq = document.getElementById("zoomSeq");
+          var sticky = document.getElementById("zoomSticky");
+          var mac = document.getElementById("zoomMac");
+          var tilt = document.getElementById("macTilt");
+          var shadow = document.getElementById("macShadow");
+          var cap1 = document.getElementById("zoomCap1");
+          var cap2 = document.getElementById("zoomCap2");
+          var demo = document.getElementById("notchDemo");
+          var video = document.getElementById("notchDemoVideo");
+          var photo = document.getElementById("macPhoto");
+          if (!seq || !mac) return;
+
+          /* MEDIA SLOT 1 drop-in: a photo src replaces the mockup + base */
+          if (photo && photo.getAttribute("src")) {
+            photo.hidden = false;
+            document.getElementById("macMockup").style.display = "none";
+            document.getElementById("macBase").style.display = "none";
+          }
+          var hasVideo = !!(video && video.getAttribute("src"));
+
+          /* Zoom target = notch center inside .mac. Mockup: 10px bezel + half
+             the 34px notch = 27px from the top, horizontally centered. When
+             the real MacBook photo drops in, tune originX (0-1 across the
+             photo) and originY (px from the photo top) to its notch. */
+          var ZOOM_CFG = { originX: 0.5, originY: 27 };
+
+          if (reduced) { heroNotch.classList.add("open"); return; }
+
+          var vw = 0, vh = 0, zoomScale = 2.3, zoomTy = 0;
+          var targetP = 0, curP = 0, raf = null, notchOpen = false, tiltAmt = 0;
+          window.__lyraZoomP = 0;
+
+          function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+          function smooth(a, b, x) { var t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); }
+
+          function measure() {
+            vw = window.innerWidth; vh = window.innerHeight;
+            var macW = mac.offsetWidth, macH = mac.offsetHeight;
+            var notchW = Math.min(740, (macW - 22) * 0.94);
+            zoomScale = Math.max(1.5, Math.min(3.2, (vw * 1.18) / notchW));
+            var notchY = (vh - macH) / 2 + ZOOM_CFG.originY;
+            zoomTy = vh * 0.46 - notchY;
+            mac.style.transformOrigin = (macW * ZOOM_CFG.originX) + "px " + ZOOM_CFG.originY + "px";
+          }
+
+          function render(p) {
+            window.__lyraZoomP = p;
+            var reveal = smooth(0.02, 0.18, p);
+            var zoom = smooth(0.32, 0.80, p);
+            var scale = lerp(0.94, 1, reveal) * lerp(1, zoomScale, zoom);
+            var ty = lerp(70, 0, reveal) + lerp(0, zoomTy, zoom);
+            mac.style.opacity = reveal.toFixed(3);
+            mac.style.transform = "translate3d(0," + ty.toFixed(1) + "px,0) scale(" + scale.toFixed(4) + ")";
+            shadow.style.opacity = (reveal * (1 - zoom)).toFixed(3);
+            var c1 = reveal * (1 - smooth(0.30, 0.42, p));
+            cap1.style.opacity = c1.toFixed(3);
+            cap1.style.transform = "translateY(" + ((1 - c1) * 14).toFixed(1) + "px)";
+            var c2 = smooth(0.58, 0.76, p);
+            cap2.style.opacity = c2.toFixed(3);
+            cap2.style.transform = "translateY(" + ((1 - c2) * 14).toFixed(1) + "px)";
+            /* notch opens as the Mac settles, before the dive */
+            if (!notchOpen && p > 0.24) { notchOpen = true; heroNotch.classList.add("open"); }
+            else if (notchOpen && p < 0.20) { notchOpen = false; heroNotch.classList.remove("open"); }
+            heroNotch.tabIndex = (p > 0.16 && p < 0.9) ? 0 : -1;
+            /* demo video fades in at full zoom, plays only while zoomed */
+            if (hasVideo) {
+              var dv = smooth(0.80, 0.90, p);
+              demo.style.opacity = dv.toFixed(3);
+              if (dv > 0.5 && video.paused && homeVisible()) {
+                var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+              } else if (dv <= 0.5 && !video.paused) { video.pause(); }
+            }
+            tiltAmt = reveal * (1 - zoom);
+          }
+
+          function computeTarget() {
+            if (!homeVisible()) return;
+            var total = seq.offsetHeight - vh;
+            targetP = total > 0 ? clamp01(-seq.getBoundingClientRect().top / total) : 0;
+          }
+          function frame() {
+            curP = lerp(curP, targetP, 0.1);
+            if (Math.abs(targetP - curP) < 0.0004) curP = targetP;
+            render(curP);
+            raf = curP !== targetP ? requestAnimationFrame(frame) : null;
+          }
+          function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+          window.addEventListener("scroll", function () { computeTarget(); kick(); }, { passive: true });
+          window.addEventListener("resize", function () {
+            measure(); computeTarget(); curP = targetP; render(curP);
+          });
+
+          /* gentle tilt while the Mac floats, fading out as the dive begins */
+          if (window.matchMedia("(pointer: fine)").matches) {
+            sticky.addEventListener("mousemove", function (ev) {
+              if (tiltAmt < 0.05) { tilt.style.transform = "none"; return; }
+              var r = mac.getBoundingClientRect();
+              var dx = (ev.clientX - (r.left + r.width / 2)) / r.width;
+              var dy = (ev.clientY - (r.top + r.height / 2)) / r.height;
+              tilt.style.transform = "perspective(1400px) rotateY(" + (dx * 3.2 * tiltAmt).toFixed(2) +
+                "deg) rotateX(" + (-dy * 3.2 * tiltAmt).toFixed(2) + "deg)";
+            });
+            sticky.addEventListener("mouseleave", function () { tilt.style.transform = "none"; });
+          }
+
+          measure(); computeTarget(); curP = targetP; render(curP);
+        })();
 
 
         /* ---------- demo: tasks run right here, in the stage ---------- */
@@ -1565,7 +1737,7 @@
           });
         })();
 
-        /* ---------- nav shadow, card spotlight, hero notch auto-demo ---------- */
+        /* ---------- nav shadow, card spotlight ---------- */
         var siteNav = document.getElementById("siteNav");
         function navState() { siteNav.classList.toggle("scrolled", window.scrollY > 24); }
         window.addEventListener("scroll", navState, { passive: true }); navState();
@@ -1577,8 +1749,6 @@
               card.style.setProperty("--my", (ev.clientY - r.top) + "px");
             });
           });
-          setTimeout(function () { if (!hoverOpen && homeVisible()) openHero(); }, 1100);
-          setTimeout(function () { if (!hoverOpen) closeHero(); }, 4200);
         }
       })();
     </script>
